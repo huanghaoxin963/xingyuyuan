@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10092e"><title>星与元 · 加速下载</title>
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#fff8fd;background:radial-gradient(circle at 30% 10%,#3a1d6b,transparent 45%),linear-gradient(180deg,#130b35,#0b0720);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+.card{width:100%;max-width:460px;background:rgba(255,255,255,.075);border:1px solid rgba(255,205,235,.24);border-radius:24px;padding:24px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:.08em;background:linear-gradient(100deg,#fff2fa,#ffc6df,#d9c4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#d9c8e8;font-size:13.5px;line-height:1.7;margin:0 0 18px}
+.stage{background:rgba(8,4,25,.5);border-radius:16px;padding:17px 14px;margin-bottom:14px}
+.status{font-size:15px;font-weight:700;color:#ffe0ef;min-height:24px;line-height:1.6}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:13px 0 7px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7eb3,#cbb4ff);border-radius:99px;transition:width .25s}
+.pct{font-size:12px;color:#cdb9df}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;border:0;border-radius:14px;min-height:50px;padding:12px 16px;font-size:15px;font-weight:800;text-decoration:none;cursor:pointer;font-family:inherit;margin-top:9px}
+.primary{background:linear-gradient(100deg,#ff7eb3,#ff99c8 50%,#cbb4ff);color:#2e102b}
+.ghost{background:rgba(255,255,255,.07);color:#ffe3f2;border:1px solid rgba(255,215,238,.22);font-weight:600;font-size:13.5px;min-height:44px}
+.note{color:#c8b7dc;font-size:12px;line-height:1.8;margin:12px 0 0}.note b{color:#ffe5f3}
+.ok{color:#9dffc9}.err{color:#ffb3c1}
+</style></head><body><div class="card">
+<h1>星与元 · 加速下载</h1>
+<p class="sub">通过 jsDelivr CDN 分段加载最新版 APK，比直接连接 GitHub 更快。<br>请在手机浏览器中打开本页。</p>
+<div class="stage"><div class="status" id="status">准备开始…</div><div class="bar"><i id="bar"></i></div><div class="pct" id="pct">0%</div></div>
+<button class="btn primary" id="retry" type="button">重新开始加速下载</button>
+<a class="btn ghost" id="fallback" href="https://github.com/huanghaoxin963/xingyuyuan/releases/latest/download/xingyuyuan.apk">改用 GitHub 原链接下载</a>
+<p class="note" id="note">下载完成后请在通知栏或“下载管理”里打开 APK 安装，并选择<b>覆盖安装</b>，不要卸载旧版。<br>如果浏览器提示允许下载/安装未知来源应用，请选择允许。</p>
+</div>
+<script>
+(function(){
+  var parts = [
+    'https://cdn.jsdelivr.net/gh/huanghaoxin963/xingyuyuan@cdn/apk-part-0.bin',
+    'https://cdn.jsdelivr.net/gh/huanghaoxin963/xingyuyuan@cdn/apk-part-1.bin'
+  ];
+  var EXPECTED_SIZE = 26134863;
+  var EXPECTED_SHA = 'dc10125a3ec6581c978719d4fd78b2e068c7ecf2299e4d82a499d8821d93e749';
+  var statusEl = document.getElementById('status'), bar = document.getElementById('bar'), pctEl = document.getElementById('pct');
+  var retry = document.getElementById('retry'), note = document.getElementById('note');
+  var busy = false;
+  function setProgress(p, text){ bar.style.width = Math.min(100, Math.max(0, p)) + '%'; pctEl.textContent = Math.round(p) + '%'; if(text) statusEl.textContent = text; }
+  function hex(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('00' + b.toString(16)).slice(-2); }).join(''); }
+  async function run(){
+    if(busy) return; busy = true; retry.disabled = true;
+    try {
+      setProgress(0, '正在连接加速 CDN…');
+      var chunks = [], received = 0, total = 0;
+      for(var i=0;i<parts.length;i++){
+        var res = await fetch(parts[i] + '?t=' + Date.now(), {cache:'no-store'});
+        if(!res.ok) throw new Error('HTTP ' + res.status);
+        var len = Number(res.headers.get('Content-Length') || 0); total += len;
+        if(!res.body || !res.body.getReader){ var b = await res.blob(); chunks.push(b); received += b.size; setProgress(received/total*100, '正在加速加载安装包…'); continue; }
+        var reader = res.body.getReader();
+        while(true){
+          var r = await reader.read(); if(r.done) break;
+          chunks.push(r.value); received += r.value.length;
+          setProgress(total ? received/total*100 : 50, '正在加速加载安装包… ' + Math.round(received/1048576) + ' MB');
+        }
+      }
+      var blob = new Blob(chunks, {type:'application/vnd.android.package-archive'});
+      if(EXPECTED_SIZE && blob.size !== EXPECTED_SIZE) throw new Error('文件大小校验失败：' + blob.size);
+      setProgress(99, '正在校验安装包完整性…');
+      var buf = await blob.arrayBuffer();
+      if(window.crypto && crypto.subtle){ var digest = await crypto.subtle.digest('SHA-256', buf); if(hex(digest) !== EXPECTED_SHA) throw new Error('SHA-256 校验失败'); }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a'); a.href = url; a.download = 'xingyuyuan-v1.5.4.apk'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+      setProgress(100, '✅ 下载已开始，请在通知栏查看并安装');
+      statusEl.className = 'status ok';
+      note.innerHTML = '✅ 已从加速 CDN 下载完成并校验通过。请在通知栏/下载管理里点安装，选择<b>覆盖安装</b>，不要卸载旧版。<br>安装后以后直接在软件内点「立即更新」。';
+    } catch(e) {
+      statusEl.textContent = '加速下载失败，请点下方 GitHub 原链接下载';
+      statusEl.className = 'status err';
+      note.innerHTML = '⚠️ 加速 CDN 当前不可用或校验失败，请点「改用 GitHub 原链接下载」，或回到说明页复制最新版 APK 链接到浏览器下载。<br><span style="color:#ffc0cf">' + (e && e.message ? e.message : '') + '</span>';
+    } finally { busy = false; retry.disabled = false; }
+  }
+  retry.addEventListener('click', run);
+  setTimeout(run, 350);
+})();
+</script></body></html>
