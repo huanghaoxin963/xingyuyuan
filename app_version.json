@@ -1,6 +1,6 @@
 {
-  "version": "1.5.5",
-  "versionCode": 15,
+  "version": "1.5.6",
+  "versionCode": 16,
   "apkUrl": "https://github.com/huanghaoxin963/xingyuyuan/releases/latest/download/xingyuyuan.apk",
-  "changelog": "云端服务迁回国内服务器：情侣同步更稳定、更低延迟；数据已完整迁移。"
+  "changelog": "新增每日上线签到：7 天未签到房间先归档可找回；新增在线/活跃识别（挂机不算活跃）。"
 }
