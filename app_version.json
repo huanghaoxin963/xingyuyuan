@@ -1,6 +1,6 @@
 {
-  "version": "1.5.6",
-  "versionCode": 16,
+  "version": "1.5.7",
+  "versionCode": 17,
   "apkUrl": "https://github.com/huanghaoxin963/xingyuyuan/releases/latest/download/xingyuyuan.apk",
   "changelog": "新增每日上线签到：7 天未签到房间先归档可找回；新增在线/活跃识别（挂机不算活跃）。"
 }
