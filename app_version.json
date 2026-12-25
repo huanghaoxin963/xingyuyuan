@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3",
-  "versionCode": 13,
+  "version": "1.5.4",
+  "versionCode": 14,
   "apkUrl": "https://github.com/huanghaoxin963/xingyuyuan/releases/latest/download/xingyuyuan.apk",
-  "changelog": "新增更新提醒：新版本点「稍后」后，说明书右上角显示「更新」角标；打开说明顶部有更新提示，滑到底部点「检查新版本」即可更新；更新后角标消失。不更新不影响使用。"
+  "changelog": "修复：安装最新版后旧更新状态仍可能显示；现在严格按当前安装版本号判断，只有云端版本更新时才显示更新角标和顶部提示，打开说明书时自动重新校验。"
 }
