@@ -1,6 +1,6 @@
 {
-  "version": "1.5.8",
-  "versionCode": 18,
+  "version": "1.5.9",
+  "versionCode": 19,
   "apkUrl": "https://github.com/huanghaoxin963/xingyuyuan/releases/latest/download/xingyuyuan.apk",
-  "changelog": "优化同频自动休眠：5分钟温和提示不打断聊天，7分钟首次震动，10分钟第二次震动，15分钟仍无操作才自动休眠并保存数据。"
+  "changelog": "按要求暂时关闭签到/自动休眠提醒/自动清理；保留服务器保护上限与告警通知。"
 }
