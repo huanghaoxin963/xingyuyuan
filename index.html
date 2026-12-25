@@ -91,10 +91,9 @@ footer b{color:#d9c2ea;font-weight:700}
       <input id="apkUrl" readonly value="xingyuyuan.apk" aria-label="APK 下载链接">
       <button class="copy-btn" id="copyBtn" type="button">复制 APK 链接</button>
     </div>
-    <button class="btn primary" id="blobBtn" type="button">在页面内直接下载 APK（不跳浏览器）</button>
-    <a class="btn ghost" href="https://github.com/huanghaoxin963/xingyuyuan/releases/download/v1.5.0/xingyuyuan.apk" download>普通链接下载（备用）</a>
+    <a class="btn primary" id="directDownload" href="https://github.com/huanghaoxin963/xingyuyuan/releases/latest/download/xingyuyuan.apk" download>立即下载安装 APK</a>
     <a class="btn ghost" href="#guide">先看使用说明 ↓</a>
-    <div class="hint" id="dlHint">💡 <b>推荐：</b>点「在页面内直接下载 APK」——由页面自己读取安装包并保存到手机，不打开 APK 下载链接，小米/华为等默认浏览器不容易触发“涉诈风险禁止下载”。下载完成后在通知栏/下载管理里点安装即可；安装 v1.5.0 后，以后软件内点「立即更新」直接在 App 内下载并自动弹出安装界面，全程不经过浏览器。</div>
+    <div class="hint" id="dlHint">💡 <b>直接点「立即下载安装 APK」</b>：会跳转到系统浏览器的下载流程，使用新的 HTTPS GitHub Releases 地址，不再使用被拦截的 IP 链接。下载完成后在通知栏/下载管理点安装即可；安装 v1.5.0 后，以后软件内点「立即更新」会直接在 App 内下载并弹出安装界面，不再经过浏览器。</div>
   </div>
 
   <section>
@@ -224,7 +223,7 @@ footer b{color:#d9c2ea;font-weight:700}
 
   <section class="faq">
     <h2><span class="dot"></span>常见问题</h2>
-    <details open><summary>微信里点击「直接打开 APK」没反应或提示无法下载？</summary><p>这是微信对安装包的限制。请点「复制 APK 链接」后打开手机默认浏览器粘贴访问；如果旧链接出现“涉诈风险”拦截，请改用新版 HTTPS 说明页：https://huanghaoxin963.github.io/xingyuyuan/ 。新版页面已托管在 GitHub Pages，APK 下载也在 GitHub Releases，默认浏览器可直接打开；在页面点「在页面内直接下载 APK（不跳浏览器）」也可以。安装 v1.5.0 后，软件里的「立即更新」会在 App 内直接下载并弹出安装界面，全程不经过浏览器，不需要 Chrome。</p></details>
+    <details open><summary>微信里点击「直接打开 APK」没反应或提示无法下载？</summary><p>这是微信对安装包的限制。请点「复制 APK 链接」后打开手机默认浏览器粘贴访问，或直接用默认浏览器打开新版 HTTPS 说明页：https://huanghaoxin963.github.io/xingyuyuan/ 。在页面点「立即下载安装 APK」，会直接跳转浏览器下载新版 GitHub Releases 安装包，不再使用被拦截的 IP 链接。安装 v1.5.0 后，软件里的「立即更新」会在 App 内直接下载并弹出安装界面，全程不经过浏览器，不需要 Chrome。</p></details>
     <details><summary>需要注册账号或付费吗？</summary><p>不需要注册登录。输入同一个房间码即可和伴侣进入云端小屋，当前功能免费使用。</p></details>
     <details><summary>房间码安全吗？</summary><p>房间码相当于你们小屋的钥匙，只分享给彼此就好。不要把它发到公开群里。</p></details>
     <details><summary>支持 iPhone 吗？</summary><p>Android APK 不能安装到 iPhone（iOS 只接受经过 Apple 签名的 IPA）。星与元的 React Native / Expo 源码本身支持 iOS，但要有 Apple 开发者账号，通过 EAS Build 打出 IPA 后用 TestFlight 或 App Store 分发；当前交付是 Android 版。iPhone 用户后续可使用 iOS 签名的 TestFlight 版或同源网页版。</p></details>
@@ -238,7 +237,7 @@ footer b{color:#d9c2ea;font-weight:700}
 <script>
 (function(){
   var input = document.getElementById('apkUrl');
-  var apkAbs = 'https://github.com/huanghaoxin963/xingyuyuan/releases/download/v1.5.0/xingyuyuan.apk';
+  var apkAbs = 'https://github.com/huanghaoxin963/xingyuyuan/releases/latest/download/xingyuyuan.apk';
   input.value = apkAbs;
   var toast = document.getElementById('toast');
   var timer = null;
@@ -255,47 +254,6 @@ footer b{color:#d9c2ea;font-weight:700}
     }catch(e){}
     show('请长按上方链接手动复制，再到浏览器打开');
   }
-  var blobBtn = document.getElementById('blobBtn');
-  var hint = document.getElementById('dlHint');
-  blobBtn.addEventListener('click', function(){
-    if(blobBtn.dataset.loading === '1') return;
-    blobBtn.dataset.loading = '1';
-    var original = blobBtn.textContent;
-    blobBtn.textContent = '正在读取安装包… 0%';
-    fetch(apkAbs, {cache:'no-store'})
-      .then(function(res){
-        if(!res.ok) throw new Error('HTTP ' + res.status);
-        var total = Number(res.headers.get('Content-Length') || 0);
-        if(!res.body || !res.body.getReader) return res.blob();
-        var reader = res.body.getReader();
-        var chunks = [];
-        var received = 0;
-        function pump(){
-          return reader.read().then(function(r){
-            if(r.done) return new Blob(chunks, {type:'application/vnd.android.package-archive'});
-            chunks.push(r.value); received += r.value.length;
-            if(total > 0) blobBtn.textContent = '正在读取安装包… ' + Math.min(99, Math.round(received / total * 100)) + '%';
-            return pump();
-          });
-        }
-        return pump();
-      })
-      .then(function(blob){
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url; a.download = 'xingyuyuan-v1.5.0.apk';
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
-        blobBtn.textContent = '✓ 下载已开始，请在通知栏查看';
-        hint.innerHTML = '✅ 安装包已读取完成并交给手机保存，请在通知栏/下载管理里查看并安装。如果还是被拦截，请点「复制 APK 链接」后用系统浏览器打开，或从已安装手机传 APK 过来。';
-        setTimeout(function(){ blobBtn.textContent = original; blobBtn.dataset.loading = '0'; }, 6000);
-      })
-      .catch(function(){
-        blobBtn.textContent = original; blobBtn.dataset.loading = '0';
-        hint.innerHTML = '⚠️ 页面内下载没有成功，请点「复制 APK 链接」到系统浏览器打开，或换用其他安卓手机传 APK 过来安装。';
-      });
-  });
-
   document.getElementById('copyBtn').addEventListener('click', function(){
     var text = input.value;
     if(navigator.clipboard && navigator.clipboard.writeText){
