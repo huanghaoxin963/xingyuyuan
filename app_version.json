@@ -1,6 +1,6 @@
 {
-  "version": "1.5.1",
-  "versionCode": 11,
+  "version": "1.5.3",
+  "versionCode": 13,
   "apkUrl": "https://github.com/huanghaoxin963/xingyuyuan/releases/latest/download/xingyuyuan.apk",
-  "changelog": "说明更新：补充卸载软件后本地数据与云端房间数据的保留说明；精简下载页提示。"
+  "changelog": "新增更新提醒：新版本点「稍后」后，说明书右上角显示「更新」角标；打开说明顶部有更新提示，滑到底部点「检查新版本」即可更新；更新后角标消失。不更新不影响使用。"
 }
