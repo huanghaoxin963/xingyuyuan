@@ -1,6 +1,6 @@
 {
-  "version": "1.5.4",
-  "versionCode": 14,
+  "version": "1.5.5",
+  "versionCode": 15,
   "apkUrl": "https://github.com/huanghaoxin963/xingyuyuan/releases/latest/download/xingyuyuan.apk",
-  "changelog": "修复：安装最新版后旧更新状态仍可能显示；现在严格按当前安装版本号判断，只有云端版本更新时才显示更新角标和顶部提示，打开说明书时自动重新校验。"
+  "changelog": "云端服务迁回国内服务器：情侣同步更稳定、更低延迟；数据已完整迁移。"
 }
