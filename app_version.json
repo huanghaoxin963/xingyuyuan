@@ -1,6 +1,6 @@
 {
-  "version": "1.5.0",
-  "versionCode": 10,
-  "apkUrl": "https://github.com/huanghaoxin963/xingyuyuan/releases/download/v1.5.0/xingyuyuan.apk",
-  "changelog": "Android 应用内更新：点「立即更新」直接在软件内下载并自动弹出安装界面，不再跳浏览器、不再被小米/华为等浏览器安全提示拦截；修复跨品牌安卓手机更新问题。"
+  "version": "1.5.1",
+  "versionCode": 11,
+  "apkUrl": "https://github.com/huanghaoxin963/xingyuyuan/releases/latest/download/xingyuyuan.apk",
+  "changelog": "说明更新：补充卸载软件后本地数据与云端房间数据的保留说明；精简下载页提示。"
 }
