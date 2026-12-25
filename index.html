@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10092e">
+<title>星与元 · 情侣云端小屋</title>
+<meta name="description" content="星与元是一款为情侣设计的双人聊天话题与心动互动 App：366 个话题、12 个感情阶段、云端同步和心动回应。">
+<style>
+:root{--bg:#0d0825;--card:rgba(255,255,255,.065);--line:rgba(255,205,235,.18);--pink:#ff8fbe;--lav:#c8b6ff;--gold:#ffd897;--text:#fff8fd;--muted:#cdbfe0}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:radial-gradient(circle at 15% 10%,#3d1d6e 0,transparent 36%),radial-gradient(circle at 90% 30%,#4b164f 0,transparent 34%),linear-gradient(180deg,#130b35 0%,#0b0720 55%,#10092b 100%);min-height:100vh;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 44px}
+.hero{padding:26px 0 12px;text-align:center}
+.kicker{display:inline-flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.12em;color:#ffd4e8;background:rgba(255,184,218,.10);border:1px solid rgba(255,205,235,.26);border-radius:999px;padding:6px 14px}
+h1{font-size:44px;line-height:1.15;letter-spacing:.12em;margin:14px 0 6px;font-weight:800;background:linear-gradient(100deg,#fff2fa 10%,#ffc6df 55%,#d9c4ff 95%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 50px rgba(255,146,194,.2)}
+.hero p{margin:8px auto 0;color:#e7d9f5;font-size:15px;max-width:560px}
+.cover{margin:20px 0 16px;position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(255,200,235,.22);box-shadow:0 24px 70px rgba(3,0,20,.55),0 0 60px rgba(179,95,255,.12)}
+.cover img{display:block;width:100%;height:auto}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(10,6,30,.52));pointer-events:none}
+.download{background:linear-gradient(155deg,rgba(255,192,224,.15),rgba(255,255,255,.075));border:1px solid rgba(255,202,234,.36);border-radius:24px;padding:18px 16px 16px;box-shadow:0 18px 45px rgba(7,1,30,.45)}
+.dl-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px}
+.dl-title{font-weight:800;font-size:19px;letter-spacing:.02em}.badge{font-size:11px;color:#29122e;background:linear-gradient(90deg,#ffd6e9,#ffe4c4);border-radius:999px;padding:4px 9px;white-space:nowrap;font-weight:700}
+.dl-desc{color:#ead9f4;font-size:13.5px;margin:0 0 12px}
+.url-row{display:flex;gap:8px;margin:10px 0 8px}
+.url-row input{flex:1;min-width:0;background:rgba(8,4,25,.62);border:1px solid rgba(255,255,255,.16);border-radius:13px;color:#f4e8ff;padding:12px 12px;font-size:12px;outline:none}
+button,.btn{font-family:inherit;cursor:pointer;border:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:14px;font-weight:800;font-size:15px;padding:13px 16px;min-height:48px;transition:transform .15s ease,filter .15s ease}
+button:active,.btn:active{transform:scale(.98)}
+.copy-btn{white-space:nowrap;background:linear-gradient(135deg,#ffe1ef,#ffc5df);color:#35132f;box-shadow:0 8px 22px rgba(255,134,185,.22)}
+.btn.primary{width:100%;background:linear-gradient(100deg,#ff7eb3,#ff99c8 50%,#cbb4ff);color:#2e102b;margin-top:2px}
+.btn.ghost{width:100%;background:rgba(255,255,255,.065);border:1px solid rgba(255,215,238,.22);color:#ffe3f2;font-weight:650;font-size:13.5px;margin-top:8px;min-height:44px}
+.hint{background:rgba(255,224,175,.095);border:1px solid rgba(255,223,178,.24);border-radius:14px;padding:10px 12px;color:#ffe9ca;font-size:12.5px;margin:10px 0 0}
+.hint b{color:#fff3dd}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#fff0f7;color:#4b193d;font-weight:800;font-size:13px;padding:10px 18px;border-radius:999px;box-shadow:0 14px 40px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:all .25s ease;z-index:99;white-space:nowrap;max-width:92vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+section{margin-top:28px}
+h2{font-size:22px;line-height:1.3;margin:0 0 12px;display:flex;align-items:center;gap:9px;letter-spacing:.01em}
+h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 14px var(--pink)}
+p{margin:0 0 10px;color:#dfd0eb;font-size:14.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:14px 15px}
+.lead{font-size:15px;color:#f3e5fa}.lead strong{color:#fff}
+.name-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.name-box{padding:13px;border-radius:16px;background:rgba(255,255,255,.055);border:1px solid rgba(255,204,236,.15);text-align:center}
+.name-box .big{font-size:22px;font-weight:800;color:#ffd4e8;line-height:1.2;margin-bottom:4px}
+.name-box small{color:#cdc0de;font-size:12.5px;line-height:1.55;display:block}
+.pillars{display:grid;gap:8px}
+.pillar{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border-radius:15px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.075)}
+.pillar .ico{font-size:20px;line-height:1.3;flex-shrink:0}.pillar b{display:block;color:#fff;font-size:14.5px}.pillar span{color:#d2c2e2;font-size:13px}
+.stages{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+.stages span{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,188,224,.09);border:1px solid rgba(255,192,226,.18);color:#f2dbec}
+.tip{margin-top:10px;padding:11px 12px;border-left:2px solid var(--pink);background:rgba(255,145,196,.08);border-radius:0 12px 12px 0;color:#f2ddea;font-size:13px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feature .card{min-height:120px}.feature .ico{font-size:23px;margin-bottom:5px;display:block}.feature h3{font-size:15px;margin:0 0 4px;color:#fff}.feature p{font-size:12.8px;margin:0;color:#d5c5e7;line-height:1.65}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.list li{display:flex;gap:9px;align-items:flex-start;color:#e4d6ef;font-size:14px}
+.list li:before{content:"✦";color:var(--pink);flex-shrink:0;font-size:13px;margin-top:2px}
+.reactions{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.reactions span{background:rgba(255,255,255,.07);border:1px solid rgba(255,205,235,.2);padding:8px 12px;border-radius:999px;font-size:13.5px;color:#ffe8f5}
+.room{margin-top:10px;padding:13px;border-radius:16px;background:linear-gradient(135deg,rgba(255,155,201,.11),rgba(155,128,255,.08));border:1px solid rgba(255,190,230,.18)}
+.room b{display:block;font-size:14px;color:#fff;margin-bottom:4px}.room p{margin:0;font-size:13px;color:#dccbe9}
+.warnbox{margin-top:12px;padding:13px 14px;border-radius:16px;background:rgba(255,110,140,.11);border:1px solid rgba(255,145,170,.45);color:#ffe3e8;font-size:13.3px;line-height:1.8}
+.warnbox b{display:block;color:#fff;font-size:14.5px;margin-bottom:4px}
+.steps{counter-reset:step;display:grid;gap:8px}
+.step{display:flex;gap:11px;align-items:flex-start;counter-increment:step}
+.step:before{content:counter(step);width:25px;height:25px;border-radius:50%;background:linear-gradient(135deg,#ffc0dd,#d2b6ff);color:#321332;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;margin-top:1px}
+.step p{margin:0;font-size:13.6px;color:#e3d4ee}.step b{color:#fff}
+.quote{margin-top:26px;padding:20px 16px;text-align:center;border-top:1px solid rgba(255,200,235,.16);border-bottom:1px solid rgba(255,200,235,.16)}
+.quote p{font-size:14px;color:#e9d9f5;margin:0 0 5px}.quote strong{color:#ffe0ef}
+.faq details{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.075);border-radius:14px;padding:11px 13px;margin-bottom:8px}
+.faq summary{cursor:pointer;font-size:13.8px;color:#f5e6fc;font-weight:700;outline:none}
+.faq details p{margin:8px 0 0;font-size:13px;color:#d3c2e1}
+footer{text-align:center;color:#9e8bb4;font-size:11.5px;padding:26px 0 0;line-height:1.9}
+footer b{color:#d9c2ea;font-weight:700}
+@media (max-width:420px){h1{font-size:38px}.hero{padding-top:20px}.feature{gap:8px}.feature .card{padding:12px}.name-grid{gap:8px}.cover{border-radius:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">✦ 情侣云端小屋 · 异地同频 ✦</div>
+    <h1>星与元</h1>
+    <p>把想说的话，交给同一片星空。<br>366 个心动话题，和 TA 在同一片宇宙里靠近彼此。</p>
+  </header>
+
+    <div class="cover"><img src="cover.jpg" alt="星与元封面：双星爱心轨道与情侣聊天气泡"></div>
+
+  <div class="download" id="download">
+    <div class="dl-head"><div class="dl-title">📲 安装「星与元」</div><span class="badge">Android · v1.5.0</span></div>
+    <p class="dl-desc">情侣双人版，约 25 MB。无需注册，凭同一个房间码就能和 TA 云端同步。</p>
+    <div class="url-row">
+      <input id="apkUrl" readonly value="xingyuyuan.apk" aria-label="APK 下载链接">
+      <button class="copy-btn" id="copyBtn" type="button">复制 APK 链接</button>
+    </div>
+    <button class="btn primary" id="blobBtn" type="button">在页面内直接下载 APK（不跳浏览器）</button>
+    <a class="btn ghost" href="xingyuyuan.apk" download>普通链接下载（备用）</a>
+    <a class="btn ghost" href="#guide">先看使用说明 ↓</a>
+    <div class="hint" id="dlHint">💡 <b>推荐：</b>点「在页面内直接下载 APK」——由页面自己读取安装包并保存到手机，不打开 APK 下载链接，小米/华为等默认浏览器不容易触发“涉诈风险禁止下载”。下载完成后在通知栏/下载管理里点安装即可；安装 v1.5.0 后，以后软件内点「立即更新」直接在 App 内下载并自动弹出安装界面，全程不经过浏览器。</div>
+  </div>
+
+  <section>
+    <h2><span class="dot"></span>一句话介绍</h2>
+    <div class="card">
+      <p class="lead"><strong>星与元</strong>是一款为情侣设计的双人聊天话题与心动互动 App。它把 366 个话题、12 个感情阶段、云端同步和情侣互动结合在一起，让异地也能像坐在同一张桌子前一样聊天。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>名字寓意</h2>
+    <div class="name-grid">
+      <div class="name-box"><div class="big">星</div><small>两颗相隔很远的星星，也能因为同一片星空相互照亮</small></div>
+      <div class="name-box"><div class="big">元</div><small>回到最开始的心动，也代表两个人共同的出发点</small></div>
+    </div>
+    <div class="tip">星与元：两颗星在同一个轨道上，分享彼此的世界。</div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>软件定位</h2>
+    <p>它不是普通的聊天软件，也不是只会随机出题的题库，而是一个<strong>双人共享的心动空间</strong>：</p>
+    <div class="pillars">
+      <div class="pillar"><div class="ico">🎲</div><div><b>不知道聊什么，就一起抽一道题</b><span>任一方抽取，两边同时看到同一道题</span></div></div>
+      <div class="pillar"><div class="ico">💗</div><div><b>看到喜欢的话题，就一起收藏</b><span>收藏和抽取历史跟着你们的小屋同步</span></div></div>
+      <div class="pillar"><div class="ico">🫂</div><div><b>想回应对方，就发送心动回应</b><span>抱抱、想听你说、有点想你……都在这一题里</span></div></div>
+      <div class="pillar"><div class="ico">🌌</div><div><b>即使不在一座城市</b><span>也能同时看到同一道题、同一个收藏和同一份心动值</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>366 天心动话题旅程</h2>
+    <div class="card">
+      <p>按感情节奏分为 12 个阶段，打开 App 可自由选择想聊的阶段，每个话题都配有「如何自然开启」的开场提示。</p>
+      <div class="stages">
+        <span>01 暧昧试探</span><span>02 心动确认</span><span>03 甜蜜日常</span><span>04 趣味探索</span>
+        <span>05 回忆时光</span><span>06 情感升温</span><span>07 亲密无间</span><span>08 磨合理解</span>
+        <span>09 三观对话</span><span>10 未来畅想</span><span>11 承诺笃定</span><span>12 灵魂相守</span>
+      </div>
+      <div class="tip">不会表达也没关系：每道题都有“怎么自然开口”的小提示，让聊天从“在干嘛”慢慢变成“我想更懂你”。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>云端情侣小屋</h2>
+    <div class="feature">
+      <div class="card"><span class="ico">💞</span><h3>同步抽题</h3><p>你点一下，或 TA 点一下，两边看到同一道题。没有时差，像真的坐在一起翻同一张卡牌。</p></div>
+      <div class="card"><span class="ico">🟢</span><h3>在线状态</h3><p>谁在小屋里、谁刚刚回来，一眼就知道。异地恋最需要的，是“我有认真在场”。</p></div>
+      <div class="card"><span class="ico">📌</span><h3>共享收藏</h3><p>看到想以后再聊的话题，一方收藏，另一方同步看到，下次打开还在那里。</p></div>
+      <div class="card"><span class="ico">⚡</span><h3>低延迟同步</h3><p>每约 0.45 秒向云端确认一次状态，通常 1 秒内就能看到对方刚才的操作。</p></div>
+    </div>
+    <div class="room"><b>怎么进入两个人的小屋？</b><p>点 App 右上角 ☁️ → 填昵称 → 由一人生成专属房间码进入 → 把房间码或邀请发给 TA → TA 输入同一个房间码就成功了。无需注册，也没有复杂的配对流程。</p></div>
+    <div class="warnbox"><b>⚠️ 重要：房间码不要随便换</b>
+      一个房间码 = 一份独立的双人云端数据。换一个新房间码，等于进入另一间空房间：旧房间的当前话题、抽取历史、共享收藏、双人心动值、心动回应都不会自动跟着过去。<br>
+      旧房间的数据不会消失——重新输入原来的房间码，就能回到原来的小屋，数据还在。<br>
+      手机本地的昵称、旅程开始日期、本地抽取历史和本地收藏不会因换码被删除；但连接新房间后，共享话题、共享收藏和心动值按新房间显示。<br>
+      可以把房间码理解成“存档位”：App 会保存最近使用的历史房间码，在云端小屋页面可以查看，点一下就能填入或切换回旧存档。
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>心动回应 · 双人心动值</h2>
+    <div class="card">
+      <p>抽到题以后，不用打很多字，选一个回应就能把心情送到 TA 那边：</p>
+      <div class="reactions"><span>💗 好喜欢</span><span>🥺 想听你说</span><span>🫂 抱抱你</span><span>🌙 有点想你</span><span>✨ 为你加油</span></div>
+      <p style="margin-top:11px;margin-bottom:0">每次回应都会增加你们的共同心动值，并伴随轻微震动和顶部提示动画。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>只属于两个人的仪式感</h2>
+    <div class="card">
+      <ul class="list">
+        <li>卡片会轻轻告诉你：“这是你为你们抽下的这一刻”</li>
+        <li>如果是 TA 抽的，会变成：“这是 TA 为你抽下的这一刻”</li>
+        <li>对方抽到新题时，会有卡片弹入动画和顶部实时提示</li>
+        <li>保存抽取历史，可以回看两个人一起聊过的每一道题</li>
+        <li>每个主题有独立渐变色，让不同阶段有不同的气氛</li>
+        <li>支持中文、English、日本語、한국어 四种语言</li>
+        <li>当前 Android 定制版 v1.5.0 约 25 MB，支持主流 64 位安卓手机</li>
+        <li>App 内置「📖 使用说明」，随时点开查看；打开自动检查更新，发现新版会提示并一键打开下载</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>适合的使用场景</h2>
+    <div class="pillars">
+      <div class="pillar"><div class="ico">🌱</div><div><b>刚认识，想拉近距离</b><span>又怕一问一答很尴尬？让话题卡替你们开个头。</span></div></div>
+      <div class="pillar"><div class="ico">🍚</div><div><b>在一起久了，聊成“吃了吗”</b><span>用一道新问题，重新发现对方没说过的想法。</span></div></div>
+      <div class="pillar"><div class="ico">🌙</div><div><b>异地恋 · 睡前通话 · 散步</b><span>约好一次只聊一道题，让有限的通话时间更有内容。</span></div></div>
+      <div class="pillar"><div class="ico">🧭</div><div><b>想更了解对方的三观与未来</b><span>从回忆、现实到未来打算，慢慢聊到更深处。</span></div></div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <h2><span class="dot"></span>双人使用流程</h2>
+    <div class="card steps">
+      <div class="step"><p><b>打开「星与元」</b>，点击右上角的 ☁️</p></div>
+      <div class="step"><p><b>输入你的昵称</b>，TA 之后会在小屋里看到你</p></div>
+      <div class="step"><p><b>由其中一人生成情侣房间码</b>，点击进入我们的小屋</p></div>
+      <div class="step"><p><b>把房间码或邀请发给 TA</b>（可以点小屋里的「分享邀请给 TA」）</p></div>
+      <div class="step"><p><b>伴侣安装同一个 APK</b>，输入同一个房间码</p></div>
+      <div class="step"><p><b>双方在线后一起抽题、收藏话题、互发心动回应</b></p></div>
+    </div>
+    <div class="tip">不想用手机时，历史、收藏和昵称也会保留在各自设备的本地；重新打开 App 会继续回到你们的小屋。</div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>数据保留与更新</h2>
+    <div class="card">
+      <ul class="list">
+        <li><b>本地保存：</b>昵称、房间码、旅程开始日期、已抽过的话题、抽取历史、收藏、最近一次话题和当前主题。</li>
+        <li><b>云端保存：</b>当前话题、抽取历史与已用话题、共享收藏、双人心动值、最后一次心动回应、双方在线状态。</li>
+        <li><b>更新不丢本地数据：</b>新版直接覆盖安装，同一包名、同一签名，原来的本地数据会保留。</li>
+        <li><b>云端数据一直保留：</b>更新 App 不影响云端小屋，继续使用同一个房间码即可回到原来的小屋。</li>
+        <li><b>下载链接固定不变：</b>以后新版本都从同一个 APK 链接获取，App 会弹窗提示新版本。</li>
+        <li><b>注意：</b>不要卸载旧版或清除应用数据，否则本地昵称、房间码、旅程开始日期等会丢失；云端房间仍在，但需要重新输入房间码连接。</li>
+      </ul>
+      <div class="tip">正确更新：收到弹窗 → 点「立即更新」→ 下载新 APK → 直接覆盖安装，不要先卸载旧版。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>设计理念</h2>
+    <div class="card"><p style="margin:0"><strong>不追求让用户一直刷，而是让两个人在想聊天时，更容易打开一个话题。</strong><br>每一次抽题都是一次小仪式；每一次回应，都是告诉对方“我有认真听”。</p></div>
+  </section>
+
+  <section class="faq">
+    <h2><span class="dot"></span>常见问题</h2>
+    <details open><summary>微信里点击「直接打开 APK」没反应或提示无法下载？</summary><p>这是微信对安装包的限制。请点上面的「复制 APK 链接」，打开手机浏览器（推荐 Chrome 或系统浏览器），把链接粘贴到地址栏回车，即可下载 APK。如果小米/华为等默认浏览器提示“网站存在涉诈风险，已禁止下载”，这是浏览器对未知 HTTP 下载链接的拦截：请改用 Chrome/系统浏览器打开，或从已经安装的手机把 APK 文件传过来安装。安装 v1.5.0 后，软件里的「立即更新」会在 App 内直接下载并弹出安装界面，不再跳浏览器，未来更新不会再被浏览器拦截。</p></details>
+    <details><summary>需要注册账号或付费吗？</summary><p>不需要注册登录。输入同一个房间码即可和伴侣进入云端小屋，当前功能免费使用。</p></details>
+    <details><summary>房间码安全吗？</summary><p>房间码相当于你们小屋的钥匙，只分享给彼此就好。不要把它发到公开群里。</p></details>
+    <details><summary>支持 iPhone 吗？</summary><p>Android APK 不能安装到 iPhone（iOS 只接受经过 Apple 签名的 IPA）。星与元的 React Native / Expo 源码本身支持 iOS，但要有 Apple 开发者账号，通过 EAS Build 打出 IPA 后用 TestFlight 或 App Store 分发；当前交付是 Android 版。iPhone 用户后续可使用 iOS 签名的 TestFlight 版或同源网页版。</p></details>
+  </section>
+
+  <div class="quote"><p>把想说的话，交给同一片星空。</p><strong>星与元 · 366 个心动话题，一起抽题、一起收藏、一起心动。</strong></div>
+  <footer><b>星与元 v1.5.0</b> · 情侣云端小屋<br>Made for two people under the same sky ✦</footer>
+</div>
+
+<div class="toast" id="toast">已复制，请打开手机浏览器粘贴访问</div>
+<script>
+(function(){
+  var input = document.getElementById('apkUrl');
+  var apkAbs = new URL('xingyuyuan.apk', location.href).href;
+  input.value = apkAbs;
+  var toast = document.getElementById('toast');
+  var timer = null;
+  function show(msg){
+    toast.textContent = msg; toast.classList.add('show');
+    if(timer) clearTimeout(timer);
+    timer = setTimeout(function(){toast.classList.remove('show');}, 2600);
+  }
+  function fallbackCopy(){
+    try{
+      input.focus(); input.select(); input.setSelectionRange(0, 99999);
+      var ok = document.execCommand('copy');
+      if(ok){ show('已复制，请打开手机浏览器粘贴访问'); return; }
+    }catch(e){}
+    show('请长按上方链接手动复制，再到浏览器打开');
+  }
+  var blobBtn = document.getElementById('blobBtn');
+  var hint = document.getElementById('dlHint');
+  blobBtn.addEventListener('click', function(){
+    if(blobBtn.dataset.loading === '1') return;
+    blobBtn.dataset.loading = '1';
+    var original = blobBtn.textContent;
+    blobBtn.textContent = '正在读取安装包… 0%';
+    fetch('xingyuyuan.apk?t=' + Date.now(), {cache:'no-store'})
+      .then(function(res){
+        if(!res.ok) throw new Error('HTTP ' + res.status);
+        var total = Number(res.headers.get('Content-Length') || 0);
+        if(!res.body || !res.body.getReader) return res.blob();
+        var reader = res.body.getReader();
+        var chunks = [];
+        var received = 0;
+        function pump(){
+          return reader.read().then(function(r){
+            if(r.done) return new Blob(chunks, {type:'application/vnd.android.package-archive'});
+            chunks.push(r.value); received += r.value.length;
+            if(total > 0) blobBtn.textContent = '正在读取安装包… ' + Math.min(99, Math.round(received / total * 100)) + '%';
+            return pump();
+          });
+        }
+        return pump();
+      })
+      .then(function(blob){
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = 'xingyuyuan-v1.5.0.apk';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+        blobBtn.textContent = '✓ 下载已开始，请在通知栏查看';
+        hint.innerHTML = '✅ 安装包已读取完成并交给手机保存，请在通知栏/下载管理里查看并安装。如果还是被拦截，请点「复制 APK 链接」后用系统浏览器打开，或从已安装手机传 APK 过来。';
+        setTimeout(function(){ blobBtn.textContent = original; blobBtn.dataset.loading = '0'; }, 6000);
+      })
+      .catch(function(){
+        blobBtn.textContent = original; blobBtn.dataset.loading = '0';
+        hint.innerHTML = '⚠️ 页面内下载没有成功，请点「复制 APK 链接」到系统浏览器打开，或换用其他安卓手机传 APK 过来安装。';
+      });
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var text = input.value;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        show('已复制，请打开手机浏览器粘贴访问');
+      }, fallbackCopy);
+    } else { fallbackCopy(); }
+  });
+  input.addEventListener('click', function(){ this.select(); });
+})();
+</script>
+</body>
+</html>
