@@ -1,6 +1,6 @@
 {
   "version": "1.5.9",
   "versionCode": 19,
-  "apkUrl": "https://github.com/huanghaoxin963/xingyuyuan/releases/latest/download/xingyuyuan.apk",
-  "changelog": "按要求暂时关闭签到/自动休眠提醒/自动清理；保留服务器保护上限与告警通知。"
+  "apkUrl": "http://8.163.19.46:443/xingyuyuan.apk",
+  "changelog": "下载已切换国内直连，速度更快；保留服务器保护上限与告警通知。"
 }
