@@ -88,12 +88,13 @@ footer b{color:#d9c2ea;font-weight:700}
     <div class="dl-head"><div class="dl-title">📲 安装「星与元」</div><span class="badge" id="siteVersionBadge">Android · v1.5.6</span></div>
     <p class="dl-desc">情侣双人版，约 25 MB。无需注册，凭同一个房间码就能和 TA 云端同步。</p>
     <div class="url-row">
-      <input id="apkUrl" readonly value="xingyuyuan.apk" aria-label="APK 下载链接">
+      <input id="apkUrl" readonly value="http://8.163.19.46:443/xingyuyuan.apk" aria-label="APK 下载链接">
       <button class="copy-btn" id="copyBtn" type="button">复制 APK 链接</button>
     </div>
     <button class="btn primary" id="copyPrimaryBtn" type="button">复制最新版 APK 链接</button>
     <a class="btn ghost" href="#guide">先看使用说明 ↓</a>
     <div class="hint" id="dlHint">💬 <b>微信内不能直接下载安装 APK：</b>请点「复制最新版 APK 链接」，打开手机默认浏览器，把链接粘贴到地址栏并访问，即可在浏览器中下载最新版软件。安装最新版后，以后软件内点「立即更新」会直接在 App 内下载并弹出安装界面。</div>
+    <p style="margin:10px 0 0;font-size:13px;color:#cdbfe0">国内直链较慢可换备用线路：<a id="fallbackGh" href="https://github.com/huanghaoxin963/xingyuyuan/releases/latest/download/xingyuyuan.apk" style="color:#ffc0de">GitHub 官方下载</a></p>
   </div>
 
   <section>
@@ -247,7 +248,7 @@ footer b{color:#d9c2ea;font-weight:700}
       var text = document.getElementById('siteVersionText'); if(text) text.textContent = v;
       var foot = document.getElementById('siteVersionFoot'); if(foot) foot.textContent = v;
     }).catch(function(){});
-  var apkAbs = 'https://github.com/huanghaoxin963/xingyuyuan/releases/latest/download/xingyuyuan.apk';
+  var apkAbs = 'http://8.163.19.46:443/xingyuyuan.apk';
   input.value = apkAbs;
   var toast = document.getElementById('toast');
   var timer = null;
